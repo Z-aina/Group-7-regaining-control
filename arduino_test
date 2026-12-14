@@ -1,0 +1,17 @@
+import serial
+import time
+
+#Arduino Leonardo is connected to COM8 port with a baud rate of 9600
+arduino = serial.Serial("COM8", 9600, timeout=2)
+
+time.sleep(2)
+
+print("Connected to Arduino Leonardo")
+
+while True:
+    message = arduino.readline().decode(
+        "utf-8", errors="replace"
+    ).strip()
+
+    if message:
+        print(message)
