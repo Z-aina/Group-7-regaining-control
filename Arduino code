@@ -1,0 +1,39 @@
+pip install pyserial
+
+import serial
+import time
+
+# Connect to Arduino Leonardo
+arduino = serial.Serial('COM3', 9600, timeout=1)
+
+time.sleep(2)
+
+def move_left():
+    arduino.write(b'L')
+
+def move_right():
+    arduino.write(b'R')
+
+def move_up():
+    arduino.write(b'U')
+
+def move_down():
+    arduino.write(b'D')
+
+def left_click():
+    arduino.write(b'C')
+
+# Example test
+move_left()
+time.sleep(1)
+
+move_right()
+time.sleep(1)
+
+move_up()
+time.sleep(1)
+
+move_down()
+time.sleep(1)
+
+left_click()
