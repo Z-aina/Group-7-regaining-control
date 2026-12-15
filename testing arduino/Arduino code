@@ -1,11 +1,10 @@
-pip install pyserial
 
 import serial
 import time
 
 # Connect to Arduino Leonardo
-arduino = serial.Serial('COM7', 9600, timeout=1)
-#COM needs to be changed to our port of choice
+arduino = serial.Serial('COM8', 9600, timeout=1)
+#COM needs to be changed to port of choice
 
 time.sleep(2)
 

@@ -1,0 +1,36 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+
+#5 seconds of EMG envelope readings
+sampling_rate = 100
+duration = 5
+
+t = np.linspace(0, duration, sampling_rate * duration)
+
+#relaxed muscle signal
+signal = 0.1 + 0.02 * np.random.randn(len(t))
+
+#contraction between 1 and 2 seconds
+signal[(t >= 1) & (t <= 2)] += 0.5
+
+#contraction between 3 and 4 seconds
+signal[(t >= 3) & (t <= 4)] += 0.7
+
+#example detection threshold
+threshold = 0.3
+
+contraction = signal > threshold
+
+plt.figure(figsize=(10, 5))
+plt.plot(t, signal, label="EMG envelope")
+plt.axhline(threshold, linestyle="--",
+            label="Detection threshold")
+plt.xlabel("Time (seconds)")
+plt.ylabel("Voltage (V)")
+plt.title("Simulated EMG Signal")
+plt.legend()
+plt.grid()
+plt.show()
+
+print("Contractions detected:", np.sum(contraction))
