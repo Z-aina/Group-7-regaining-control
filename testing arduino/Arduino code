@@ -3,7 +3,7 @@ import serial
 import time
 
 # Connect to Arduino Leonardo
-arduino = serial.Serial('COM8', 9600, timeout=1)
+arduino = serial.Serial('COM8', 115200, timeout=1)
 #COM needs to be changed to port of choice
 
 time.sleep(2)

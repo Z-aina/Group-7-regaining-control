@@ -1,8 +1,16 @@
 // EMG_V3.ino - Leonardo, five envelope inputs, no USB mouse actions.
 // Serial Monitor: 115200 baud. C 1 R A S Q (send one at a time).
 // AI-assisted prototype. Validate thresholds and timing before use.
+#include <Mouse.h>
 #include <Arduino.h>
 #include <math.h>
+
+void setup() {
+    Serial.begin(115200);
+    Mouse.begin();      // add this
+    disarm();
+    inCalibration = true;
+}
 
 const bool simulationMode = true;
 const byte pins[5] = {A0, A1, A2, A3, A4};
@@ -14,6 +22,7 @@ byte displayMode = 3;
 int moveX = 0, moveY = 0;
 bool clickCommand = false;
 bool commandsReady = false;
+bool lastClickState = false;
 
 int value[5], thresholdOn[5], thresholdOff[5];
 bool active[5], calibrated[5];
@@ -230,6 +239,18 @@ void loop() {
   // Integration point: call the team's mouse handler here only when
   // !simulationMode && commandsReady && physicalEnable.
   // Handle clickCommand on its rising edge only.
+  if (!simulationMode && commandsReady) {
+
+    // Scale movement speed
+    Mouse.move(moveX * 5, moveY * 5);
+
+    // Click only on rising edge
+    if (clickCommand && !lastClickState) {
+        Mouse.click(MOUSE_LEFT);
+    }
+
+    lastClickState = clickCommand;
+  }
   displayData(now);
 }
 
